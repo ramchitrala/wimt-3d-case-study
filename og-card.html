@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- The 1200×630 link-preview card, rendered once with scripts/capture.mjs into public/og-card.png.
+     Served by the dev server only; it is not a build input. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Link preview card</title>
+    <script type="module">
+      import '@fontsource/cormorant-garamond/400.css'
+      import '@fontsource/cormorant-garamond/400-italic.css'
+      import '@fontsource/lora/400.css'
+      import '@fontsource/ibm-plex-sans/500.css'
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f3f2f2;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 56px;
+        align-items: center;
+        height: 630px;
+        padding: 0 72px 0 84px;
+        box-sizing: border-box;
+      }
+      .kicker {
+        margin: 0 0 18px;
+        font: 500 17px 'IBM Plex Sans', system-ui, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #7d5411;
+      }
+      h1 {
+        margin: 0;
+        font: 400 104px/1 'Cormorant Garamond', serif;
+        color: #1c1b1b;
+      }
+      h1 em {
+        color: #7d5411;
+      }
+      .sub {
+        max-width: 26ch;
+        margin: 26px 0 0;
+        font: 400 27px/1.4 Lora, serif;
+        color: #3b3838;
+      }
+      .concept {
+        margin: 34px 0 0;
+        font: 500 15px 'IBM Plex Sans', system-ui, sans-serif;
+        color: #605d5d;
+      }
+      .phone {
+        width: 330px;
+        height: 586px;
+        box-sizing: border-box;
+        border: 9px solid #17181b;
+        border-radius: 38px;
+        overflow: hidden;
+        background: #efefef;
+        box-shadow: 0 22px 48px rgba(20, 20, 20, 0.22);
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <p class="kicker">A feature concept for Where is my Train</p>
+        <h1>Your train. <em>In 3D.</em></h1>
+        <p class="sub">One new option on the tracking screen the app already has, built from its own data.</p>
+        <p class="concept">Concept · not affiliated with Google or Where is my Train</p>
+      </div>
+      <div class="phone"><img src="/shots/3d-view.png" alt="" /></div>
+    </div>
+  </body>
+</html>

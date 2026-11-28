@@ -1,0 +1,106 @@
+/* The top bar every page shares, and the app's colour tokens it uses. Nothing page-wide is set here:
+   the film page loads this file on its own and keeps its own look under the bar. */
+:root {
+  --app-primary: #1360a5;
+  --app-primary-dark: #0e4a80;
+  --app-bg: #efefef;
+  --app-surface: #ffffff;
+  --app-ink: #1a1c1e;
+  --app-ink2: #43474e;
+  --app-route: #97cff0;
+  --app-chip: #e1edff;
+  --app-line: #e0e0e0;
+  --app-radius: 12px;
+  --site-bar-h: 52px;
+  --focus: #1360a5;
+}
+
+/* ---------- the top bar on every page ---------- */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--site-bar-h);
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-line);
+  font-family: Roboto, system-ui, sans-serif;
+}
+.site-brand {
+  overflow: hidden;
+  color: var(--app-primary);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-brand small {
+  color: var(--app-ink2);
+  font-size: 13px;
+  font-weight: 400;
+}
+.site-links {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin-left: auto;
+}
+.site-links a {
+  padding: 8px 12px;
+  border-radius: 18px;
+  color: var(--app-ink2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-links a:hover {
+  background: #f1f3f4;
+}
+.site-links a[aria-current='page'] {
+  background: var(--app-chip);
+  color: var(--app-primary);
+}
+.site-bar :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.embedded .site-bar {
+  display: none;
+}
+@media (max-width: 480px) {
+  .site-bar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  /* on a phone the name wraps instead of being cut off, and "a concept" gets its own line under it */
+  .site-brand {
+    font-size: 14px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .site-brand small {
+    display: block;
+    font-size: 12px;
+  }
+  .site-sep {
+    display: none;
+  }
+  .site-links a {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 450px) {
+  :root {
+    --site-bar-h: 40px;
+  }
+  .site-links a {
+    padding: 6px 10px;
+  }
+}

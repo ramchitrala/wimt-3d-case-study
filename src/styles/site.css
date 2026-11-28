@@ -1,0 +1,50 @@
+/* The site's one look, in Where is my Train's theme: the app's blue and greys, white cards, Roboto. */
+@import './site-bar.css';
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-ink);
+  font-family: Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- buttons and cards in the app's style ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font: 500 14px Roboto, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  border: 0;
+  background: var(--app-primary);
+  color: #fff;
+}
+.btn-tonal {
+  border: 0;
+  background: var(--app-chip);
+  color: var(--app-primary);
+}
+.btn-outline {
+  border: 1px solid #c4c7c5;
+  background: transparent;
+  color: var(--app-primary);
+}
+.btn-light {
+  border: 0;
+  background: #fff;
+  color: var(--app-primary);
+}
+.card {
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}

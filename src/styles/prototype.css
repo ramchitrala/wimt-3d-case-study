@@ -1,0 +1,539 @@
+/* /prototype: the app's own tracking screen, full size, with the one new chip (3D) and the 3D stage under
+   the same header. Colours and type are the app's (the .app tokens and .a-* parts in screens.css). */
+:root {
+  --focus: #1360a5;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #efefef;
+}
+body {
+  overscroll-behavior: none;
+}
+/* On a phone the app fills the screen under the site's top bar; on a computer it sits in a phone-sized
+   frame next to the side panel. Framed in the case study, it is just the app screen. */
+.proto-layout {
+  position: fixed;
+  top: var(--site-bar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.embedded .proto-layout {
+  top: 0;
+}
+.proto-layout .phone {
+  position: absolute;
+  inset: 0;
+}
+#app {
+  position: absolute;
+  inset: 0;
+}
+.proto-aside {
+  display: none;
+}
+@media (min-width: 900px) {
+  .proto-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .proto-layout .phone {
+    position: relative;
+    flex: none;
+    width: 380px;
+    height: min(820px, 100%);
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 10px solid #17181b;
+    border-radius: 42px;
+    background: #efefef;
+    box-shadow: 0 18px 50px rgba(20, 20, 20, 0.22);
+  }
+  .proto-aside {
+    display: block;
+    flex: none;
+    width: 340px;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .embedded .proto-layout {
+    display: block;
+    padding: 0;
+  }
+  .embedded .proto-layout .phone {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .embedded .proto-aside {
+    display: none;
+  }
+}
+.proto-aside {
+  color: var(--app-ink);
+  font-family: Roboto, system-ui, sans-serif;
+}
+.proto-aside .aside-concept {
+  margin: 0 0 12px;
+  color: var(--app-ink2);
+  font-size: 12px;
+}
+.proto-aside h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.proto-aside h2 {
+  margin: 22px 0 8px;
+  color: var(--app-primary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.proto-aside ol.try {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.proto-aside .pick {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proto-aside .pick a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  color: var(--app-ink);
+  text-decoration: none;
+}
+.proto-aside .pick a[aria-current='page'] {
+  box-shadow: inset 0 0 0 2px var(--app-primary);
+}
+.proto-aside .pick strong {
+  font-weight: 500;
+}
+.proto-aside .pick span {
+  color: var(--app-ink2);
+  font-size: 13px;
+}
+.proto-aside .aside-note {
+  margin: 16px 0 0;
+  color: var(--app-ink2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.proto-aside :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.proto a.a-back {
+  margin-left: -6px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+}
+.loading {
+  margin: 0;
+  padding: 24px;
+  font: 14px Roboto, system-ui, sans-serif;
+  color: #43474e;
+}
+
+.app.proto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.proto :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.proto .a-top :focus-visible {
+  outline-color: #fff; /* on the app's blue bar the ring is white, so it shows */
+}
+
+/* ---------- header: the app bar, its chips (plus 3D), the concept line, days and status ---------- */
+.proto .a-top {
+  flex: none;
+}
+.proto .a-chips {
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+}
+.proto .a-chip-3d {
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.proto .a-chip-3d[aria-pressed='true'] {
+  background: #fff;
+  color: var(--a-primary);
+}
+.proto .a-concept {
+  margin: 0;
+  padding: 0 14px 6px;
+  background: var(--a-primary);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* ---------- the list (2D) and the stage (3D) share the middle ---------- */
+.proto .a-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.proto .a-list {
+  position: relative; /* the offset parent keepRowInView measures against */
+  flex: 1;
+  overflow-y: auto;
+  background: #fff;
+}
+.proto .a-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.proto .a-train {
+  top: calc(20px + var(--f, 0) * 100%);
+  transform: translateY(-50%);
+  transition: top 0.3s linear;
+}
+.proto .stage {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: #eef2f6;
+}
+.proto[data-mode='3d'] .stage {
+  display: block;
+}
+.proto[data-mode='3d'] .a-list {
+  visibility: hidden;
+}
+.proto[data-mode='3d'] .a-days {
+  display: none;
+}
+.proto .stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* overlays on the stage: data credit top left, camera top right, the card bottom left */
+.proto .attr {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  max-width: calc(100% - 72px);
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--a-ink2);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.proto .attr button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--a-primary);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.proto .cam {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+.proto .cam-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--a-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.proto .cam-btn[aria-expanded='true'] {
+  background: #e1edff;
+}
+.proto .cam-menu {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  max-height: calc(var(--stage-h, 100vh) - 66px);
+  overflow-y: auto;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.proto .cam-menu[hidden] {
+  display: none;
+}
+.proto .cam-item {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--a-ink);
+  font: 14px Roboto, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.proto .cam-item[aria-pressed='true'] {
+  background: #e1edff;
+  color: var(--a-primary);
+  font-weight: 500;
+}
+.proto .cam-item:focus-visible {
+  outline-offset: -2px;
+}
+.proto .card3d {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: min(340px, calc(100% - 72px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.proto .card3d:empty {
+  display: none;
+}
+.proto .card3d p {
+  margin: 0;
+}
+.proto .c-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--a-ink);
+  font-size: 15px;
+}
+.proto .c-main strong {
+  color: var(--a-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.proto .card3d .c-meta {
+  margin-top: 4px;
+  color: var(--a-ink2);
+  font-size: 12px;
+}
+.proto .card3d .c-note {
+  margin-top: 2px;
+  color: var(--a-ink2);
+  font-size: 11px;
+  font-style: italic;
+}
+.proto .snack {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  z-index: 5;
+  max-width: calc(100% - 120px);
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #323232;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.proto .snack[hidden] {
+  display: none;
+}
+
+/* ---------- footer: the app's Internet/Tower switch, then the replay bar (prototype only) ---------- */
+.proto .a-foot {
+  flex: none;
+  background: #fff;
+}
+.proto .a-bottom {
+  position: static;
+}
+.proto .replaybar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 10px 8px;
+  background: #f7f7f7;
+  border-top: 1px solid #e4e4e4;
+  font-family: Roboto, system-ui, sans-serif;
+}
+.proto .rb-label {
+  flex-basis: 100%;
+  color: var(--a-ink2);
+  font-size: 11px;
+}
+.proto .rb-play {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--a-primary);
+  color: #fff;
+  cursor: pointer;
+}
+.proto .rb-speeds {
+  display: flex;
+  gap: 4px;
+}
+.proto .rb-speed {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid #c4c7c5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--a-ink2);
+  font: 500 12px Roboto, system-ui, sans-serif;
+  cursor: pointer;
+}
+.proto .rb-speed[aria-pressed='true'] {
+  border-color: var(--a-primary);
+  background: #e1edff;
+  color: var(--a-primary);
+}
+.proto .rb-scrub {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--a-primary);
+}
+.proto .rb-clock {
+  min-width: 42px;
+  color: var(--a-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+@media (min-width: 600px) {
+  .proto .rb-label {
+    flex-basis: auto;
+    order: 5;
+  }
+}
+
+/* short screens (phones in landscape): a tighter header; in 3D the card says what the status line and the
+   Internet/Tower switch would, so they step aside to give the view room */
+@media (max-height: 450px) {
+  .proto .a-toolbar {
+    height: 40px;
+  }
+  .proto .a-chips {
+    padding-bottom: 4px;
+  }
+  .proto .a-concept {
+    padding-bottom: 4px;
+  }
+  .proto[data-mode='3d'] .a-status,
+  .proto[data-mode='3d'] .a-bottom {
+    display: none;
+  }
+  .proto .rb-label {
+    flex-basis: auto;
+    order: 5;
+  }
+  .proto .replaybar {
+    padding: 4px 10px;
+  }
+  .proto .rb-play {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* the data and credits dialog, in the app's style; long licence lines wrap on a phone */
+.proto dialog.credits {
+  box-sizing: border-box;
+  max-width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  color: var(--a-ink);
+  font: 14px/1.5 Roboto, system-ui, sans-serif;
+}
+.proto dialog.credits::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+.proto dialog.credits h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.proto dialog.credits pre {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f3f3f3;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.proto dialog.credits button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--a-primary);
+  color: #fff;
+  font: 500 14px Roboto, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.fallback-note {
+  padding: 12px 16px;
+  color: var(--a-ink2);
+  font-size: 13px;
+}

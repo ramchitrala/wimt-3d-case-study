@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Train in 3D</title>
+    <meta name="description" content="Concept film for a 3D route viewer in Where is my Train. Scenery stylized; numbers from the app's bundled timetable (Sept 2026)." />
+    <style>
+      /* html > body outranks the Classical stylesheet's body background, which main.jsx loads after this. */
+      html,
+      html > body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+      /* Under the site's top bar (none inside the case study's frame), the concept line gets its own 22px band
+         above the film, clear of the play bar below. */
+      html.embedded {
+        --site-bar-h: 0px;
+      }
+      #film {
+        position: fixed;
+        top: calc(var(--site-bar-h, 0px) + 22px);
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      .concept {
+        position: fixed;
+        top: var(--site-bar-h, 0px);
+        left: 0;
+        right: 0;
+        height: 22px;
+        margin: 0;
+        padding: 0 8px;
+        line-height: 22px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-align: center;
+        font: 500 11px 'IBM Plex Sans', system-ui, sans-serif;
+        color: #c9c4bd;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="film" role="img" aria-label="Concept film: 22229's station list bends into a 3D route along the Konkan line to Ratnagiri"></div>
+    <p class="concept">Concept · not affiliated with Google or Where is my Train</p>
+    <script type="module" src="/src/film/page-bar.js"></script>
+    <script type="module" src="/src/film/main.jsx"></script>
+  </body>
+</html>

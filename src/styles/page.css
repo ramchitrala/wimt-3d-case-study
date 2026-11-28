@@ -1,0 +1,435 @@
+/* The case study page, in Where is my Train's theme (tokens in site.css): the app's blue hero band, chips
+   for the section links, and white section cards on the app's light grey, all in Roboto. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-bar-h) + 60px); /* anchors land below the top bar and the section links */
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.page {
+  padding-bottom: 40px;
+  overflow-x: clip;
+}
+/* base type: :where() keeps these rules at the lowest weight, so every class below (buttons, kicker, badge,
+   the phone screens) wins over them */
+:where(.page) :is(h1, h2, h3) {
+  margin: 0 0 10px;
+  color: inherit;
+  font-family: Roboto, system-ui, sans-serif;
+}
+:where(.page) h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+:where(.page) h3 {
+  color: var(--app-ink2);
+  font-size: 16px;
+  font-weight: 500;
+}
+:where(.page) :is(p, li, td, th) {
+  font-size: 16px;
+  line-height: 1.55;
+}
+:where(.page) a {
+  color: var(--app-primary);
+}
+.page :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- hero: the app's blue band ---------- */
+.hero {
+  background: var(--app-primary);
+  color: #fff;
+}
+.hero-inner {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 40px;
+}
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    padding-top: 48px;
+  }
+}
+.kicker {
+  margin: 0 0 10px;
+  color: var(--app-primary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero .kicker {
+  color: #cfe0f5;
+}
+.hero h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  color: var(--app-route);
+  font-style: normal;
+}
+.hero .lede {
+  max-width: 52ch;
+  color: #e8f0fa;
+  font-size: 18px;
+}
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  color: #fff;
+}
+.hero .concept-note {
+  margin: 16px 0 0;
+  color: #cfe0f5;
+  font-size: 13px;
+}
+.hero :focus-visible {
+  outline-color: #fff;
+}
+/* the film page is a 22px concept band, a 9:16 stage and a 44px play bar; the frame holds exactly that */
+.film {
+  margin: 0;
+  container-type: inline-size;
+}
+.film-frame {
+  position: relative;
+  width: min(100%, (78vh - 66px) * 9 / 16);
+  aspect-ratio: 9 / 16;
+  width: min(100cqi, (78vh - 66px) * 9 / 16);
+  height: calc(min(100cqi, (78vh - 66px) * 9 / 16) * 16 / 9 + 66px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0a0a0a;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.film-frame iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.film-poster {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: calc(100% - 66px);
+  object-fit: cover;
+}
+.film figcaption {
+  margin-top: 10px;
+  color: #cfe0f5;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- section links: chips like the app's, kept under the top bar ---------- */
+.section-links {
+  position: sticky;
+  top: var(--site-bar-h);
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px max(16px, calc(50% - 520px));
+  background: var(--app-bg);
+  border-bottom: 1px solid var(--app-line);
+  scrollbar-width: none;
+}
+.section-links a {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid #c4c7c5;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--app-ink2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.section-links a:hover {
+  border-color: transparent;
+  background: var(--app-chip);
+  color: var(--app-primary);
+}
+
+/* ---------- sections: white cards on the app's grey ---------- */
+.section {
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 1080px) {
+  .section {
+    margin: 12px 12px 0;
+  }
+}
+.intro {
+  max-width: 70ch;
+  margin: 0 0 8px;
+  color: var(--app-ink2);
+}
+.muted,
+.note {
+  color: var(--app-ink2);
+}
+
+/* one new option: today, with the chip, then 3D */
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  justify-items: center;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+.step h3 {
+  align-self: flex-start;
+}
+.step .ph {
+  width: 100%;
+  max-width: 360px;
+}
+/* on a narrow phone the still screens are under 360 px: the chip row wraps, as the prototype's does, so the
+   3D chip moves to a new row instead of being cut off */
+.page .ph .a-chips {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* the new chip, called out on the still screens */
+.page .ph .a-chip-3d {
+  outline: 2px solid #f2b65e;
+  outline-offset: 2px;
+  font-weight: 600;
+}
+.live-badge,
+.phone-live {
+  display: none;
+}
+.step-live .still {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  box-sizing: border-box;
+  border: 8px solid #17181b;
+  border-radius: 26px;
+}
+@media (min-width: 900px) {
+  .live-badge {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: var(--app-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .phone-live {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: 700px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 8px solid #17181b;
+    border-radius: 34px;
+    background: #efefef;
+    box-shadow: 0 18px 40px rgba(20, 20, 20, 0.18);
+  }
+  .phone-live iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .step-live .still {
+    display: none;
+  }
+}
+/* three phones side by side from here: each app screen is laid out at the full 360 px, so the chip row with 3D
+   stays on one line, and drawn at 87% to fit the three columns (the live prototype frame scales with it) */
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .step .ph,
+  .phone-live {
+    width: 360px;
+    max-width: none;
+    zoom: 0.87;
+  }
+}
+
+/* built from what the app already has */
+.reuses-table,
+.sizes {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+.reuses-table th,
+.reuses-table td,
+.sizes td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--app-line);
+  font-size: 15px;
+  text-align: left;
+  vertical-align: top;
+}
+.reuses-table thead th {
+  color: var(--app-ink2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.reuses-table th[scope='row'] {
+  width: 42%;
+  color: var(--app-ink);
+  font-weight: 500;
+}
+.reuses-table tr.new th,
+.reuses-table tr.new td {
+  color: var(--app-primary);
+}
+.mini {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  justify-items: center;
+  margin-top: 16px;
+}
+.mini > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.mini .ph {
+  zoom: 0.62;
+}
+.mini p {
+  margin: 6px 0 0;
+  color: var(--app-ink2);
+  font-size: 14px;
+  text-align: center;
+}
+@media (min-width: 800px) {
+  .mini {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* try it: the three trains */
+.trains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.train-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--app-ink);
+  text-decoration: none;
+}
+.train-card:hover {
+  border-color: var(--app-primary);
+  background: var(--app-chip);
+}
+.train-card strong {
+  color: var(--app-primary);
+  font-weight: 500;
+}
+.train-card span {
+  color: var(--app-ink2);
+  font-size: 14px;
+}
+
+/* size, prior art, credits */
+.sizes td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .sizes td:last-child {
+    white-space: normal;
+  }
+}
+.engineering {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--app-bg);
+}
+.engineering summary {
+  color: var(--app-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+.prior,
+.credits {
+  padding-left: 20px;
+}
+.prior li,
+.credits li {
+  margin: 8px 0;
+}
+.credits pre {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--app-bg);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.disclaimer {
+  max-width: 80ch;
+  color: var(--app-ink2);
+  font-size: 14px;
+}

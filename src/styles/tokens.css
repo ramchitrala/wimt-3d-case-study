@@ -1,0 +1,47 @@
+/* Look tokens for the app screens and the 3D HUD (from the concept film). */
+:root {
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --glass: rgba(15, 17, 21, 0.8);
+  --glass-line: rgba(255, 255, 255, 0.11);
+  --ink-on-dark: #f4f2ee;
+  --mute-on-dark: rgba(244, 242, 238, 0.72);
+  --gold: #e1ad66;
+  --gold-paper: #b68235;
+  --gold-ink: #7d5411;
+  --paper: #f3f2f2;
+  --paper-head: #fbfaf8;
+  --ink: #201f1d;
+  --mute: #6f6b6b;
+  --faint: #8f8a8a;
+  --rule: rgba(32, 31, 29, 0.12);
+  --red: #ff7d6e;
+  --green: #66d698;
+  --amber: #f2b65e;
+  --grey-src: #b9bec4;
+  --radius-card: 22px;
+  --radius-tool: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--mute);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
