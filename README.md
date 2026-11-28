@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/og-card.png" alt="Where is my Train in 3D, a feature concept" width="760">
+  <img src="docs/images/prototype-desktop.png" alt="The prototype: the app's tracking screen in 3D, with a short guide and a train picker beside it" width="900">
 </p>
 
 # Where is my Train in 3D
@@ -50,11 +50,6 @@ fills the screen.
     <td align="center" width="33%"><img src="docs/images/film.png" width="250" alt="A frame from the concept film: the route from above with a speed and next-station card"><br>The concept film</td>
   </tr>
 </table>
-
-<p align="center">
-  <img src="docs/images/prototype-desktop.png" width="900" alt="The prototype on a computer: the phone in 3D on the left, the guide and the train picker on the right"><br>
-  The prototype on a computer
-</p>
 
 <p align="center">
   <img src="docs/images/case-study.png" width="900" alt="The case study page: the title, a short summary and the concept film in the app's blue"><br>
